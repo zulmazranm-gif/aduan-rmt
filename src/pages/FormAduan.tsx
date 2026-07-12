@@ -8,21 +8,6 @@ import { useAuth } from '../components/AuthContext';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { generateId } from '../lib/utils';
-import TimeKeeper from 'react-timekeeper';
-import { Clock } from 'lucide-react';
-
-const formatMasa = (masa: string) => {
-  if (!masa) return '';
-  try {
-    const [hours, minutes] = masa.split(':');
-    const date = new Date();
-    date.setHours(parseInt(hours, 10));
-    date.setMinutes(parseInt(minutes, 10));
-    return format(date, 'hh:mm a');
-  } catch (e) {
-    return masa;
-  }
-};
 
 const JENIS_ADUAN_OPTIONS = [
   'Makanan tidak mencukupi',
@@ -42,7 +27,6 @@ export function FormAduan() {
   
   const [tarikh, setTarikh] = useState(format(new Date(), 'yyyy-MM-dd'));
   const [masa, setMasa] = useState(format(new Date(), 'HH:mm'));
-  const [showTimePicker, setShowTimePicker] = useState(false);
   const [lokasi, setLokasi] = useState('Kantin');
   const [pengusaha, setPengusaha] = useState('');
   const [jenisAduan, setJenisAduan] = useState<string[]>([]);
@@ -243,28 +227,15 @@ export function FormAduan() {
                 <input type="text" value={hari} disabled className="w-1/3 px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-center" />
               </div>
             </div>
-            <div className="relative">
+            <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Masa</label>
-              <div 
-                className="w-full px-4 py-2 rounded-xl border border-slate-200 cursor-pointer flex justify-between items-center bg-white"
-                onClick={() => setShowTimePicker(true)}
-              >
-                <span>{formatMasa(masa)}</span>
-                <Clock size={18} className="text-slate-400" />
-              </div>
-              
-              {showTimePicker && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm" onClick={() => setShowTimePicker(false)}>
-                  <div onClick={e => e.stopPropagation()} className="bg-white rounded-[24px] shadow-xl overflow-hidden flex flex-col items-center">
-                    <TimeKeeper
-                      time={masa}
-                      onChange={(newTime) => setMasa(newTime.formatted24)}
-                      onDoneClick={() => setShowTimePicker(false)}
-                      switchToMinuteOnHourSelect
-                    />
-                  </div>
-                </div>
-              )}
+              <input
+                type="time"
+                value={masa}
+                onChange={e => setMasa(e.target.value)}
+                required
+                className="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-white"
+              />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Lokasi</label>
